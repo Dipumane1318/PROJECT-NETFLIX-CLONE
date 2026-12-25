@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Netflix Clone — Multi-Language Dictionary (English, Hindi, Marathi)
+   ========================================================================== */
+
+window.NETFLIX_I18N = {
+  en: {
+    pageTitle: 'Netflix India – Watch TV Shows Online, Watch Movies Online',
+    navBrowse: 'Browse App',
+    navSignIn: 'Sign In',
+    navBackLanding: 'Landing Page',
+    heroBadge: 'INDIA • PLANS FROM ₹149',
+    heroTitle: 'Unlimited movies, TV shows and more',
+    heroSubtitle: 'Starts at ₹149. Cancel at any time.',
+    heroPrompt: 'Ready to watch? Enter your email to create or restart your membership.',
+    emailPlaceholder: 'Email address',
+    getStarted: 'Get Started',
+    emailErrorEmpty: 'Please enter an email address.',
+    emailErrorInvalid: 'Please enter a valid email address (for example, name@example.com).',
+    trendingTitle: 'Trending Now',
+    trendingSub: 'Top 10 picks in India this week — click any title for details and preview.',
+    filterAll: 'All',
+    filterMovies: 'Movies',
+    filterSeries: 'TV Shows',
+    filterThriller: 'Thriller',
+    filterSciFi: 'Sci-Fi',
+    filterAction: 'Action',
+    filterDrama: 'Drama',
+    filterKids: 'Kids',
+    reasonsTitle: 'More reasons to join',
+    reason1Title: 'Enjoy on your TV',
+    reason1Desc: 'Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.',
+    reason2Title: 'Download your shows to watch offline',
+    reason2Desc: 'Save your favourites easily and always have something to watch on the go.',
+    reason3Title: 'Watch everywhere',
+    reason3Desc: 'Stream unlimited movies and TV shows on your phone, tablet, laptop and TV.',
+    reason4Title: 'Create profiles for kids',
+    reason4Desc: 'Send kids on adventures with their favourite characters in a space made just for them — free with your membership.',
+    showcaseLabel: 'EXPERIENCE NETFLIX',
+    tvTitle: 'Enjoy on your TV',
+    tvDesc: 'Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more in crisp 4K Ultra HD.',
+    mobileTitle: 'Download your shows to watch offline',
+    mobileDesc: 'Save your favourites easily and always have something ready to watch without using mobile data.',
+    mobileDownloading: 'Downloading…',
+    mobileDownloaded: 'Downloaded • Ready offline',
+    mobileDownloadBtn: 'Tap to simulate download',
+    mobileResetBtn: 'Download again',
+    devicesTitle: 'Watch everywhere',
+    devicesDesc: 'Stream unlimited movies and TV shows on your phone, tablet, laptop and TV seamlessly synced in real time.',
+    kidsTitle: 'Create profiles for kids',
+    kidsDesc: 'Send kids on adventures with their favourite characters in a safe, PIN-protected space made just for them.',
+    plansTitle: 'Choose the plan that’s right for you',
+    plansSub: 'No contracts, no hidden fees. Switch or cancel anytime.',
+    billingMonthly: 'Monthly',
+    billingAnnual: 'Annual',
+    billingSave: 'Save 15%',
+    popularBadge: 'Most Popular',
+    perMonth: '/month',
+    perYear: '/year',
+    selectPlan: 'Choose Plan',
+    faqTitle: 'Frequently Asked Questions',
+    faq: [
+      {
+        q: 'What is Netflix?',
+        a: 'Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more on thousands of internet-connected devices. You can watch as much as you want, whenever you want, without a single ad — all for one low monthly price.'
+      },
+      {
+        q: 'How much does Netflix cost?',
+        a: 'Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.'
+      },
+      {
+        q: 'Where can I watch?',
+        a: 'Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web or from any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.'
+      },
+      {
+        q: 'How do I cancel?',
+        a: 'Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees — start or stop your account anytime.'
+      },
+      {
+        q: 'What can I watch on Netflix?',
+        a: 'Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning originals, and more. Watch as much as you want, anytime you want.'
+      },
+      {
+        q: 'Is Netflix good for kids?',
+        a: 'The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and films in their own space. Kids profiles come with PIN-protected parental controls.'
+      }
+    ],
+    footerQuestions: 'Questions? Call 000-800-919-1694',
+    footerRegion: 'Netflix India',
+    footerDisclaimer: 'Portfolio demo built with HTML, CSS & JavaScript. All titles, accounts, and playback are simulated locally in your browser.',
+    signInTitle: 'Sign In',
+    signInSub: 'Enter any email and password to explore the interactive demo app.',
+    signInPasswordPlaceholder: 'Password',
+    signInRemember: 'Remember me',
+    signInNeedHelp: 'Need help?',
+    signInNew: 'New to Netflix?',
+    signInUpNow: 'Sign up now.',
+    signInDemoNote: 'Quick access: sign in instantly with demo credentials — no backend required.',
+    signInFillDemo: 'Fill Demo Account',
+    langChanged: 'Language switched to English'
+  },
+
+  hi: {
+    pageTitle: 'Netflix इंडिया – ऑनलाइन टीवी शो और फ़िल्में देखें',
+    navBrowse: 'ऐप देखें',
+    navSignIn: 'साइन इन करें',
+    navBackLanding: 'होम पेज',
+    heroBadge: 'भारत • प्लान ₹149 से शुरू',
+    heroTitle: 'अनलिमिटेड फ़िल्में, टीवी शो और भी बहुत कुछ',
+    heroSubtitle: '₹149 से शुरू। कभी भी कैंसल करें।',
+    heroPrompt: 'देखने के लिए तैयार हैं? अपनी मेंबरशिप बनाने या रीस्टार्ट करने के लिए ईमेल दर्ज करें।',
+    emailPlaceholder: 'ईमेल एड्रेस',
+    getStarted: 'शुरू करें',
+    emailErrorEmpty: 'कृपया ईमेल एड्रेस दर्ज करें।',
+    emailErrorInvalid: 'कृपया सही ईमेल एड्रेस दर्ज करें (उदा. name@example.com)।',
+    trendingTitle: 'अभी ट्रेंडिंग में',
+    trendingSub: 'इस हफ़्ते भारत के टॉप 10 — जानकारी और प्रीव्यू देखने के लिए किसी भी टाइटल पर क्लिक करें।',
+    filterAll: 'सभी',
+    filterMovies: 'फ़िल्में',
+    filterSeries: 'टीवी शो',
+    filterThriller: 'थ्रिलर',
+    filterSciFi: 'साइ-फ़ाइ',
+    filterAction: 'एक्शन',
+    filterDrama: 'ड्रामा',
+    filterKids: 'किड्स',
+    reasonsTitle: 'जुड़ने के और कारण',
+    reason1Title: 'अपने टीवी पर आनंद लें',
+    reason1Desc: 'स्मार्ट टीवी, PlayStation, Xbox, Chromecast, Apple TV और अन्य डिवाइस पर देखें।',
+    reason2Title: 'ऑफ़लाइन देखने के लिए शो डाउनलोड करें',
+    reason2Desc: 'अपने पसंदीदा शो आसानी से सेव करें ताकि आपके पास हमेशा देखने के लिए कुछ हो।',
+    reason3Title: 'हर जगह देखें',
+    reason3Desc: 'अपने फ़ोन, टैबलेट, लैपटॉप और टीवी पर अनलिमिटेड फ़िल्में और टीवी शो स्ट्रीम करें।',
+    reason4Title: 'बच्चों के लिए प्रोफ़ाइल बनाएं',
+    reason4Desc: 'बच्चों को उनके पसंदीदा किरदारों के साथ सुरक्षित दुनिया में भेजें — आपकी मेंबरशिप के साथ मुफ़्त।',
+    showcaseLabel: 'NETFLIX अनुभव',
+    tvTitle: 'अपने टीवी पर आनंद लें',
+    tvDesc: 'स्मार्ट टीवी, PlayStation, Xbox, Chromecast, Apple TV पर क्रिस्प 4K Ultra HD में देखें।',
+    mobileTitle: 'ऑफ़लाइन देखने के लिए डाउनलोड करें',
+    mobileDesc: 'मोबाइल डेटा खर्च किए बिना अपने पसंदीदा शो कभी भी ऑफ़लाइन देखें।',
+    mobileDownloading: 'डाउनलोड हो रहा है…',
+    mobileDownloaded: 'डाउनलोड पूरा • ऑफ़लाइन तैयार',
+    mobileDownloadBtn: 'डाउनलोड डेमो शुरू करें',
+    mobileResetBtn: 'फिर से डाउनलोड करें',
+    devicesTitle: 'हर जगह देखें',
+    devicesDesc: 'फ़ोन, टैबलेट, लैपटॉप और टीवी — हर डिवाइस पर रीयल-टाइम सिंक के साथ देखें।',
+    kidsTitle: 'बच्चों के लिए प्रोफ़ाइल बनाएं',
+    kidsDesc: 'बच्चों के लिए सुरक्षित, PIN-प्रोटेक्टेड अनुभव में परिवार के साथ मनोरंजन करें।',
+    plansTitle: 'अपने लिए सही प्लान चुनें',
+    plansSub: 'कोई कॉन्ट्रैक्ट नहीं, कोई छिपा शुल्क नहीं। कभी भी बदलें या कैंसल करें।',
+    billingMonthly: 'मासिक',
+    billingAnnual: 'वार्षिक',
+    billingSave: '15% बचत',
+    popularBadge: 'सबसे लोकप्रिय',
+    perMonth: '/माह',
+    perYear: '/वर्ष',
+    selectPlan: 'प्लान चुनें',
+    faqTitle: 'अक्सर पूछे जाने वाले सवाल',
+    faq: [
+      {
+        q: 'Netflix क्या है?',
+        a: 'Netflix एक स्ट्रीमिंग सेवा है जो हज़ारों इंटरनेट-कनेक्टेड डिवाइस पर पुरस्कार विजेता टीवी शो, फ़िल्में, एनीमे, डॉक्यूमेंट्री और बहुत कुछ उपलब्ध कराती है — बिना किसी विज्ञापन के।'
+      },
+      {
+        q: 'Netflix की कीमत कितनी है?',
+        a: 'एक तय मासिक शुल्क में अपने स्मार्टफ़ोन, टैबलेट, स्मार्ट टीवी या लैपटॉप पर Netflix देखें। प्लान ₹149 से ₹649 प्रति माह तक उपलब्ध हैं।'
+      },
+      {
+        q: 'मैं कहां देख सकता हूं?',
+        a: 'कहीं भी, कभी भी देखें। वेब पर या Netflix ऐप वाले किसी भी स्मार्ट टीवी, स्मार्टफ़ोन, टैबलेट या गेम कंसोल पर साइन इन करें।'
+      },
+      {
+        q: 'मैं कैंसल कैसे करूं?',
+        a: 'Netflix पूरी तरह लचीला है। कोई कॉन्ट्रैक्ट नहीं। आप दो क्लिक में ऑनलाइन अपना अकाउंट कभी भी कैंसल कर सकते हैं — बिना किसी शुल्क के।'
+      },
+      {
+        q: 'मैं Netflix पर क्या देख सकता हूं?',
+        a: 'Netflix के पास फ़ीचर फ़िल्मों, डॉक्यूमेंट्री, टीवी शो, एनीमे और ओरिजिनल सीरीज़ की विशाल लाइब्रेरी है।'
+      },
+      {
+        q: 'क्या Netflix बच्चों के लिए अच्छा है?',
+        a: 'बच्चों के प्रोफ़ाइल में माता-पिता के लिए PIN-प्रोटेक्टेड कंट्रोल मिलता है ताकि बच्चे सुरक्षित माहौल में पारिवारिक शो देख सकें।'
+      }
+    ],
+    footerQuestions: 'सवाल हैं? 000-800-919-1694 पर कॉल करें',
+    footerRegion: 'Netflix भारत',
+    footerDisclaimer: 'HTML, CSS और JavaScript से बना पोर्टफ़ोलियो डेमो। सभी टाइटल, अकाउंट और प्लेबैक लोकली सिम्युलेट किए गए हैं।',
+    signInTitle: 'साइन इन करें',
+    signInSub: 'इंटरैक्टिव डेमो ऐप देखने के लिए कोई भी ईमेल और पासवर्ड दर्ज करें।',
+    signInPasswordPlaceholder: 'पासवर्ड',
+    signInRemember: 'मुझे याद रखें',
+    signInNeedHelp: 'मदद चाहिए?',
+    signInNew: 'Netflix पर नए हैं?',
+    signInUpNow: 'अभी साइन अप करें।',
+    signInDemoNote: 'तेज़ एक्सेस: डेमो अकाउंट से तुरंत साइन इन करें।',
+    signInFillDemo: 'डेमो जानकारी भरें',
+    langChanged: 'भाषा हिन्दी में बदली गई'
+  },
+
+  mr: {
+    pageTitle: 'Netflix भारत – ऑनलाइन टीव्ही शो आणि चित्रपट पहा',
+    navBrowse: 'अॅप पहा',
+    navSignIn: 'साइन इन करा',
+    navBackLanding: 'होम पेज',
+    heroBadge: 'भारत • प्लॅन ₹149 पासून सुरू',
+    heroTitle: 'अमर्यादित चित्रपट, टीव्ही शो आणि बरेच काही',
+    heroSubtitle: '₹149 पासून सुरू. कधीही रद्द करा.',
+    heroPrompt: 'पाहण्यासाठी तयार आहात? तुमची मेंबरशिप तयार करण्यासाठी ईमेल प्रविष्ट करा.',
+    emailPlaceholder: 'ईमेल पत्ता',
+    getStarted: 'सुरू करा',
+    emailErrorEmpty: 'कृपया ईमेल पत्ता प्रविष्ट करा.',
+    emailErrorInvalid: 'कृपया वैध ईमेल पत्ता प्रविष्ट करा (उदा. name@example.com).',
+    trendingTitle: 'सध्या ट्रेंडिंग',
+    trendingSub: 'या आठवड्यातील भारतातील टॉप 10 — माहिती आणि प्रिव्ह्यूसाठी कोणत्याही टायटलवर क्लिक करा.',
+    filterAll: 'सर्व',
+    filterMovies: 'चित्रपट',
+    filterSeries: 'टीव्ही शो',
+    filterThriller: 'थ्रिलर',
+    filterSciFi: 'साय-फाय',
+    filterAction: 'अॅक्शन',
+    filterDrama: 'ड्रामा',
+    filterKids: 'किड्स',
+    reasonsTitle: 'सामील होण्याची अधिक कारणे',
+    reason1Title: 'तुमच्या टीव्हीवर आनंद घ्या',
+    reason1Desc: 'स्मार्ट टीव्ही, PlayStation, Xbox, Chromecast, Apple TV आणि इतर डिव्हाइसवर पहा.',
+    reason2Title: 'ऑफलाइन पाहण्यासाठी डाउनलोड करा',
+    reason2Desc: 'तुमचे आवडते शो सहज सेव्ह करा आणि कधीही प्रवासात पहा.',
+    reason3Title: 'कुठेही पहा',
+    reason3Desc: 'फोन, टॅबलेट, लॅपटॉप आणि टीव्हीवर अमर्यादित चित्रपट आणि शो स्ट्रीम करा.',
+    reason4Title: 'मुलांसाठी प्रोफाइल तयार करा',
+    reason4Desc: 'मुलांसाठी सुरक्षित आणि खास तयार केलेल्या विभागात आवडत्या पात्रांसोबत मनोरंजन — मोफत.',
+    showcaseLabel: 'NETFLIX अनुभव',
+    tvTitle: 'तुमच्या टीव्हीवर आनंद घ्या',
+    tvDesc: 'स्मार्ट टीव्ही, PlayStation, Xbox आणि Apple TV वर स्पष्ट 4K Ultra HD मध्ये पहा.',
+    mobileTitle: 'ऑफलाइन पाहण्यासाठी शो डाउनलोड करा',
+    mobileDesc: 'डेटा न वापरता तुमचे आवडते शो कधीही ऑफलाइन पाहण्यासाठी तयार ठेवा.',
+    mobileDownloading: 'डाउनलोड होत आहे…',
+    mobileDownloaded: 'डाउनलोड पूर्ण • ऑफलाइन तयार',
+    mobileDownloadBtn: 'डाउनलोड डेमो सुरू करा',
+    mobileResetBtn: 'पुन्हा डाउनलोड करा',
+    devicesTitle: 'कुठेही पहा',
+    devicesDesc: 'फोन, टॅबलेट, लॅपटॉप आणि टीव्ही — सर्व डिव्हाइसवर रिअल-टाइम सिंकसह स्ट्रीम करा.',
+    kidsTitle: 'मुलांसाठी प्रोफाइल तयार करा',
+    kidsDesc: 'PIN-सुरक्षित पॅरेंटल कंट्रोलसह मुलांसाठी सुरक्षित मनोरंजनाचा अनुभव घ्या.',
+    plansTitle: 'तुमच्यासाठी योग्य प्लॅन निवडा',
+    plansSub: 'कोणतेही करार नाहीत, छुपे शुल्क नाही. कधीही बदला किंवा रद्द करा.',
+    billingMonthly: 'मासिक',
+    billingAnnual: 'वार्षिक',
+    billingSave: '15% बचत',
+    popularBadge: 'सर्वाधिक लोकप्रिय',
+    perMonth: '/महिना',
+    perYear: '/वर्ष',
+    selectPlan: 'प्लॅन निवडा',
+    faqTitle: 'नेहमी विचारले जाणारे प्रश्न',
+    faq: [
+      {
+        q: 'Netflix म्हणजे काय?',
+        a: 'Netflix ही एक स्ट्रीमिंग सेवा आहे जी हजारो इंटरनेट-कनेक्टेड डिव्हाइसेसवर टीव्ही शो, चित्रपट, अॅनिमे आणि डॉक्युमेंटरीज कोणतीही जाहिरात नसताना देते.'
+      },
+      {
+        q: 'Netflix ची किंमत किती आहे?',
+        a: 'तुमच्या स्मार्टफोन, टॅबलेट, स्मार्ट टीव्ही किंवा लॅपटॉपवर एका निश्चित मासिक शुल्कात पहा. प्लॅन ₹149 ते ₹649 प्रति महिना उपलब्ध आहेत.'
+      },
+      {
+        q: 'मी कुठे पाहू शकतो?',
+        a: 'कुठेही, कधीही पहा. वेबवर किंवा Netflix अॅप असलेल्या कोणत्याही डिव्हाइसवर साइन इन करा.'
+      },
+      {
+        q: 'मी मेंबरशिप कशी रद्द करू?',
+        a: 'कोणताही करार नाही. तुम्ही दोन क्लिकमध्ये कधीही ऑनलाइन रद्द करू शकता — कोणतेही अतिरिक्त शुल्क नाही.'
+      },
+      {
+        q: 'मी Netflix वर काय पाहू शकतो?',
+        a: 'Netflix कडे चित्रपट, डॉक्युमेंटरीज, टीव्ही शो, अॅनिमे आणि मूळ सीरिजची मोठी लायब्ररी आहे.'
+      },
+      {
+        q: 'Netflix मुलांसाठी चांगले आहे का?',
+        a: 'मुलांच्या प्रोफाइलमध्ये PIN-सुरक्षित पॅरेंटल कंट्रोल आहे ज्यामुळे मुले सुरक्षित वातावरणात कौटुंबिक शो पाहू शकतात.'
+      }
+    ],
+    footerQuestions: 'प्रश्न आहेत? 000-800-919-1694 वर कॉल करा',
+    footerRegion: 'Netflix भारत',
+    footerDisclaimer: 'HTML, CSS आणि JavaScript सह तयार केलेला पोर्टफोलिओ डेमो. सर्व टायटल्स, अकाउंट्स आणि प्लेबैक लोकली सिम्युलेट केले आहेत.',
+    signInTitle: 'साइन इन करा',
+    signInSub: 'इंटरअॅक्टिव्ह डेमो अॅप पाहण्यासाठी कोणताही ईमेल आणि पासवर्ड टाका.',
+    signInPasswordPlaceholder: 'पासवर्ड',
+    signInRemember: 'माझी माहिती लक्षात ठेवा',
+    signInNeedHelp: 'मदत हवी आहे?',
+    signInNew: 'Netflix वर नवीन आहात?',
+    signInUpNow: 'आता साइन अप करा.',
+    signInDemoNote: 'झटपट प्रवेश: डेमो अकाउंटने लगेच साइन इन करा.',
+    signInFillDemo: 'डेमो माहिती भरा',
+    langChanged: 'भाषा मराठीमध्ये बदलली'
+  }
+};

@@ -1,163 +1,824 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netflix India - Watch TV Shows Online,Watch Movies Online</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A polished, interactive Netflix India clone built with semantic HTML5, modern CSS3, and vanilla JavaScript. Features multi-language support, Trending Top 10 carousel, plan comparison, FAQ accordion, Sign In & Sign Up flow, profile switcher, live search, My List persistence, and an interactive preview player." />
+  <meta name="theme-color" content="#e50914" />
+  <meta property="og:title" content="Netflix India – Interactive Streaming Clone" />
+  <meta property="og:description" content="Modern Netflix India landing page and interactive streaming app demo built with HTML, CSS & JavaScript." />
+  <meta property="og:type" content="website" />
+  <title>Netflix India – Watch TV Shows Online, Watch Movies Online</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-    <div class="main">
-        <nav>
-            <span><img width="53" src="assets/images/logo netflix.svg" alt=""></span>
-            <div>
-                <button class="btn">English</button>
-                <button class="btn btn-red-sn">Sign In</button>
-            </div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ====================================================================
+       GLOBAL STICKY NAVIGATION
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#" class="brand-logo" id="brand-logo" aria-label="Netflix Home">
+          <img src="assets/images/logo netflix.svg" alt="Netflix" />
+        </a>
+
+        <!-- Browse-mode primary nav tabs -->
+        <nav class="browse-nav" id="browse-nav" aria-label="Browse categories" hidden>
+          <button type="button" class="browse-tab active" data-browse-tab="home">Home</button>
+          <button type="button" class="browse-tab" data-browse-tab="series">TV Shows</button>
+          <button type="button" class="browse-tab" data-browse-tab="movie">Movies</button>
+          <button type="button" class="browse-tab" data-browse-tab="new">New &amp; Popular</button>
+          <button type="button" class="browse-tab" data-browse-tab="mylist">
+            My List <span class="tab-count" id="nav-mylist-count" hidden>0</span>
+          </button>
         </nav>
-        <div class="box">
+      </div>
 
+      <div class="header-actions">
+        <!-- Browse-mode live search -->
+        <div class="header-search" id="header-search" hidden>
+          <button type="button" class="icon-btn" id="search-toggle-btn" aria-label="Search titles" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input type="search" id="search-input" placeholder="Titles, genres, cast…" autocomplete="off" aria-label="Search catalog" />
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
         </div>
-        <div class="hero">
-            <span>Enjoy big movies, hit seies and more from ₹149.</span>
-            <span>Join today. Cancel anytime.</span>
-            <span>Ready to watch? Enter your email to create or restart your membership.</span>
-            <div class="hero-buttons">
-                <input type="text" placeholder="Email address">
-                <button class="btn btn-red">Get Started ></button>
+
+        <!-- Language Selector (Landing mode) -->
+        <div class="lang-picker" id="header-lang-picker">
+          <svg class="lang-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select class="lang-select" id="header-lang-select" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+          <svg class="lang-caret" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M7 10l5 5 5-5z"></path>
+          </svg>
+        </div>
+
+        <!-- Toggle Landing <-> Browse App -->
+        <button type="button" class="btn btn-ghost-nav" id="toggle-browse-btn" data-i18n="navBrowse">Browse App</button>
+
+        <!-- Sign In button (signed out) -->
+        <button type="button" class="btn btn-red btn-sm" id="header-signin-btn" data-i18n="navSignIn">Sign In</button>
+
+        <!-- Active profile dropdown (signed in / browse mode) -->
+        <div class="profile-menu-wrap" id="profile-menu-wrap" hidden>
+          <button type="button" class="profile-trigger" id="profile-trigger" aria-expanded="false" aria-haspopup="menu" aria-label="Account menu">
+            <span class="profile-avatar-mini" id="header-avatar">D</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M7 10l5 5 5-5z"></path>
+            </svg>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown" role="menu" hidden>
+            <div class="dropdown-user-meta">
+              <strong id="dropdown-user-name">Dipak</strong>
+              <span id="dropdown-user-plan">Standard • 1080p</span>
             </div>
+            <hr />
+            <button type="button" role="menuitem" id="menu-switch-profile">Switch Profile</button>
+            <button type="button" role="menuitem" id="menu-my-list">My List</button>
+            <button type="button" role="menuitem" id="menu-landing">Back to Landing Page</button>
+            <hr />
+            <button type="button" role="menuitem" id="menu-signout" class="danger-item">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================================================================
+         VIEW 1: LANDING PAGE EXPERIENCE
+         ================================================================== -->
+    <div id="landing-view" class="view active">
+      <!-- HERO SECTION -->
+      <section class="hero-section" aria-label="Welcome to Netflix India">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <span class="hero-badge" data-i18n="heroBadge">INDIA • PLANS FROM ₹149</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Unlimited movies, TV shows and more</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Starts at ₹149. Cancel at any time.</p>
+          <p class="hero-prompt" data-i18n="heroPrompt">Ready to watch? Enter your email to create or restart your membership.</p>
+
+          <form class="email-cta-form" id="hero-email-form" novalidate>
+            <div class="floating-field">
+              <input type="email" id="hero-email-input" placeholder=" " autocomplete="email" aria-describedby="hero-email-error" required />
+              <label for="hero-email-input" data-i18n="emailPlaceholder">Email address</label>
+            </div>
+            <button type="submit" class="btn btn-red btn-lg">
+              <span data-i18n="getStarted">Get Started</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <p class="field-error" id="hero-email-error" role="alert" aria-live="polite"></p>
+          </form>
+
+          <button type="button" class="hero-explore-link" id="hero-explore-btn">
+            <span>Or explore the interactive demo catalog instantly</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </div>
 
-        <div class="separation"></div>
+        <!-- Iconic Netflix curved glow arc separator -->
+        <div class="curve-divider" aria-hidden="true">
+          <div class="curve-arc"></div>
+        </div>
+      </section>
+
+      <!-- TRENDING NOW TOP 10 CAROUSEL -->
+      <section class="section-block trending-section reveal" id="trending" aria-labelledby="trending-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title" id="trending-heading" data-i18n="trendingTitle">Trending Now</h2>
+              <p class="section-sub" data-i18n="trendingSub">Top 10 picks in India this week — click any title for details and preview.</p>
+            </div>
+            <div class="filter-chips" id="trending-filters" role="group" aria-label="Filter trending titles">
+              <button type="button" class="chip active" data-filter="all" data-i18n="filterAll">All</button>
+              <button type="button" class="chip" data-filter="movie" data-i18n="filterMovies">Movies</button>
+              <button type="button" class="chip" data-filter="series" data-i18n="filterSeries">TV Shows</button>
+              <button type="button" class="chip" data-filter="Thriller" data-i18n="filterThriller">Thriller</button>
+              <button type="button" class="chip" data-filter="Sci-Fi" data-i18n="filterSciFi">Sci-Fi</button>
+              <button type="button" class="chip" data-filter="Action" data-i18n="filterAction">Action</button>
+              <button type="button" class="chip" data-filter="Drama" data-i18n="filterDrama">Drama</button>
+              <button type="button" class="chip" data-filter="Kids" data-i18n="filterKids">Kids</button>
+            </div>
+          </div>
+
+          <div class="carousel-wrapper">
+            <button type="button" class="carousel-arrow prev" id="trending-prev" aria-label="Scroll left" disabled>
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="trending-track" id="trending-track" tabindex="0" aria-label="Trending titles carousel"></div>
+            <button type="button" class="carousel-arrow next" id="trending-next" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORE REASONS TO JOIN -->
+      <section class="section-block reasons-section reveal" aria-labelledby="reasons-heading">
+        <div class="container">
+          <h2 class="section-title" id="reasons-heading" data-i18n="reasonsTitle">More reasons to join</h2>
+          <div class="reasons-grid">
+            <article class="reason-card">
+              <h3 data-i18n="reason1Title">Enjoy on your TV</h3>
+              <p data-i18n="reason1Desc">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+              <div class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                  <defs>
+                    <linearGradient id="iconGrad1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f43f5e"/>
+                      <stop offset="1" stop-color="#7c3aed"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="6" y="12" width="52" height="34" rx="5" fill="url(#iconGrad1)" fill-opacity="0.22" stroke="url(#iconGrad1)" stroke-width="3"/>
+                  <polygon points="27,22 27,36 40,29" fill="url(#iconGrad1)"/>
+                  <path d="M22 52h20M32 46v6" stroke="url(#iconGrad1)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="reason-card">
+              <h3 data-i18n="reason2Title">Download your shows to watch offline</h3>
+              <p data-i18n="reason2Desc">Save your favourites easily and always have something to watch on the go.</p>
+              <div class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                  <defs>
+                    <linearGradient id="iconGrad2" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fb7185"/>
+                      <stop offset="1" stop-color="#9333ea"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="24" fill="url(#iconGrad2)" fill-opacity="0.22" stroke="url(#iconGrad2)" stroke-width="3"/>
+                  <path d="M32 18v20m0 0l-9-9m9 9l9-9M21 44h22" stroke="url(#iconGrad2)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="reason-card">
+              <h3 data-i18n="reason3Title">Watch everywhere</h3>
+              <p data-i18n="reason3Desc">Stream unlimited movies and TV shows on your phone, tablet, laptop and TV.</p>
+              <div class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                  <defs>
+                    <linearGradient id="iconGrad3" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f97316"/>
+                      <stop offset="1" stop-color="#e11d48"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="8" y="14" width="36" height="26" rx="4" fill="url(#iconGrad3)" fill-opacity="0.2" stroke="url(#iconGrad3)" stroke-width="3"/>
+                  <rect x="38" y="24" width="18" height="28" rx="4" fill="#18181b" stroke="url(#iconGrad3)" stroke-width="3"/>
+                  <circle cx="47" cy="46" r="1.8" fill="url(#iconGrad3)"/>
+                  <path d="M4 46h28" stroke="url(#iconGrad3)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="reason-card">
+              <h3 data-i18n="reason4Title">Create profiles for kids</h3>
+              <p data-i18n="reason4Desc">Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+              <div class="reason-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                  <defs>
+                    <linearGradient id="iconGrad4" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ec4899"/>
+                      <stop offset="1" stop-color="#f59e0b"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="8" y="10" width="28" height="28" rx="8" fill="url(#iconGrad4)" fill-opacity="0.25" stroke="url(#iconGrad4)" stroke-width="3"/>
+                  <rect x="28" y="26" width="28" height="28" rx="8" fill="#18181b" stroke="url(#iconGrad4)" stroke-width="3"/>
+                  <circle cx="17" cy="21" r="2.2" fill="#fff"/>
+                  <circle cx="27" cy="21" r="2.2" fill="#fff"/>
+                  <path d="M17 28c2.8 2.8 7.2 2.8 10 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="37" cy="37" r="2.2" fill="#fde047"/>
+                  <circle cx="47" cy="37" r="2.2" fill="#fde047"/>
+                  <path d="M37 44c2.8 2.8 7.2 2.8 10 0" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DEVICE SHOWCASE (Refactored original 4 sections, zero broken URLs) -->
+      <section class="section-block showcase-section" aria-label="Device experience showcase">
+        <div class="container">
+          <!-- 1. TV Showcase -->
+          <div class="showcase-row reveal">
+            <div class="showcase-copy">
+              <span class="eyebrow" data-i18n="showcaseLabel">EXPERIENCE NETFLIX</span>
+              <h2 data-i18n="tvTitle">Enjoy on your TV</h2>
+              <p data-i18n="tvDesc">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more in crisp 4K Ultra HD.</p>
+              <div class="showcase-controls">
+                <button type="button" class="pill-control" id="tv-play-toggle">Pause Preview</button>
+                <span class="live-tag"><span class="pulse-dot"></span> 4K HDR Preview</span>
+              </div>
+            </div>
+            <div class="showcase-visual">
+              <div class="tv-frame">
+                <div class="tv-screen">
+                  <video id="showcase-tv-video" src="assets/video/Video.m4v" autoplay loop muted playsinline poster="assets/images/bg.jpg"></video>
+                  <div class="tv-vignette"></div>
+                  <div class="tv-osd">
+                    <span class="osd-badge">NETFLIX ORIGINAL</span>
+                    <strong>Shadows of Mumbai</strong>
+                  </div>
+                </div>
+                <div class="tv-chin"><span class="tv-led"></span></div>
+                <div class="tv-stand"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Offline Download Showcase -->
+          <div class="showcase-row reverse reveal">
+            <div class="showcase-copy">
+              <h2 data-i18n="mobileTitle">Download your shows to watch offline</h2>
+              <p data-i18n="mobileDesc">Save your favourites easily and always have something ready to watch without using mobile data.</p>
+              <div class="showcase-controls">
+                <button type="button" class="pill-control" id="download-demo-btn" data-i18n="mobileDownloadBtn">Tap to simulate download</button>
+              </div>
+            </div>
+            <div class="showcase-visual">
+              <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <img src="assets/images/posters/poster-04.jpg" alt="The Midnight Viaduct preview" class="phone-bg-poster" />
+                  <div class="phone-shade"></div>
+                  <div class="download-card" id="download-card">
+                    <img src="assets/images/posters/poster-04.jpg" alt="" class="download-thumb" />
+                    <div class="download-meta">
+                      <strong>The Midnight Viaduct</strong>
+                      <span id="download-status-text" data-i18n="mobileDownloading">Downloading…</span>
+                      <div class="dl-bar"><div class="dl-bar-fill" id="dl-bar-fill"></div></div>
+                    </div>
+                    <div class="download-indicator" id="download-indicator" aria-hidden="true">
+                      <span class="dl-spinner"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Watch Everywhere Showcase -->
+          <div class="showcase-row reveal">
+            <div class="showcase-copy">
+              <h2 data-i18n="devicesTitle">Watch everywhere</h2>
+              <p data-i18n="devicesDesc">Stream unlimited movies and TV shows on your phone, tablet, laptop and TV seamlessly synced in real time.</p>
+              <div class="sync-chips">
+                <span class="sync-chip active">Laptop</span>
+                <span class="sync-chip active">Tablet</span>
+                <span class="sync-chip active">Mobile</span>
+                <span class="sync-chip active">Smart TV</span>
+              </div>
+            </div>
+            <div class="showcase-visual">
+              <div class="devices-cluster">
+                <div class="device-laptop">
+                  <div class="device-screen">
+                    <img src="assets/images/posters/poster-08.jpg" alt="Last Light on laptop" />
+                    <div class="device-progress"><span style="width: 58%"></span></div>
+                  </div>
+                  <div class="laptop-base"></div>
+                </div>
+                <div class="device-tablet">
+                  <div class="device-screen">
+                    <img src="assets/images/posters/poster-08.jpg" alt="Last Light on tablet" />
+                    <div class="device-progress"><span style="width: 58%"></span></div>
+                  </div>
+                </div>
+                <div class="device-phone-mini">
+                  <div class="device-screen">
+                    <img src="assets/images/posters/poster-08.jpg" alt="Last Light on phone" />
+                    <div class="device-progress"><span style="width: 58%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Kids Profiles Showcase -->
+          <div class="showcase-row reverse reveal">
+            <div class="showcase-copy">
+              <h2 data-i18n="kidsTitle">Create profiles for kids</h2>
+              <p data-i18n="kidsDesc">Send kids on adventures with their favourite characters in a safe, PIN-protected space made just for them.</p>
+              <div class="showcase-controls">
+                <button type="button" class="pill-control" id="launch-kids-btn">Preview Kids Mode</button>
+              </div>
+            </div>
+            <div class="showcase-visual">
+              <div class="kids-card-stage">
+                <div class="kids-poster-tile tile-a">
+                  <img src="assets/images/posters/poster-06.jpg" alt="Skywhale Isles" />
+                  <span class="kids-rating-pill">U • KIDS</span>
+                </div>
+                <div class="kids-poster-tile tile-b">
+                  <img src="assets/images/posters/poster-10.jpg" alt="Peaks of Silence" />
+                  <span class="kids-rating-pill">U • FAMILY</span>
+                </div>
+                <div class="kids-floating-badge">
+                  <span>PIN Protected</span>
+                  <strong>Safe Watch Space</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANS COMPARISON SECTION -->
+      <section class="section-block plans-section reveal" id="plans" aria-labelledby="plans-heading">
+        <div class="container">
+          <div class="plans-header">
+            <div>
+              <h2 class="section-title" id="plans-heading" data-i18n="plansTitle">Choose the plan that’s right for you</h2>
+              <p class="section-sub" data-i18n="plansSub">No contracts, no hidden fees. Switch or cancel anytime.</p>
+            </div>
+            <div class="billing-toggle" role="group" aria-label="Billing cycle">
+              <button type="button" class="billing-btn active" data-billing="monthly" data-i18n="billingMonthly">Monthly</button>
+              <button type="button" class="billing-btn" data-billing="annual">
+                <span data-i18n="billingAnnual">Annual</span>
+                <span class="save-badge" data-i18n="billingSave">Save 15%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="plans-grid" id="plans-grid"></div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION -->
+      <section class="section-block faq-section reveal" id="faq" aria-labelledby="faq-heading">
+        <div class="container narrow">
+          <h2 class="section-title text-center" id="faq-heading" data-i18n="faqTitle">Frequently Asked Questions</h2>
+          <div class="faq-list" id="faq-list"></div>
+
+          <!-- BOTTOM EMAIL CTA -->
+          <div class="bottom-cta">
+            <p class="hero-prompt" data-i18n="heroPrompt">Ready to watch? Enter your email to create or restart your membership.</p>
+            <form class="email-cta-form" id="footer-email-form" novalidate>
+              <div class="floating-field">
+                <input type="email" id="footer-email-input" placeholder=" " autocomplete="email" aria-describedby="footer-email-error" required />
+                <label for="footer-email-input" data-i18n="emailPlaceholder">Email address</label>
+              </div>
+              <button type="submit" class="btn btn-red btn-lg">
+                <span data-i18n="getStarted">Get Started</span>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <p class="field-error" id="footer-email-error" role="alert" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <section class="first">
-        <div>
-            <span>Enjoy on your TV</span>
-            <span>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</span>
-        </div>
-
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="">
-            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-in-0819.m4v"
-                autoplay loop muted></video>
-        </div>
-    </section>
-    <div class="separation"></div>
-
-    <section class="first second">
-
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="">
-
-        </div>
-        <div>
-            <span>Download your shows to watch offline</span>
-            <span>Save your favourites easily and always have something to watch.</span>
-        </div>
+    <!-- ==================================================================
+         VIEW 2: PROFILE SELECTOR ("Who's watching?")
+         ================================================================== -->
+    <section id="profiles-view" class="view profiles-view" hidden aria-label="Select a profile">
+      <div class="profiles-inner">
+        <h1>Who’s watching?</h1>
+        <div class="profiles-grid" id="profiles-grid"></div>
+        <button type="button" class="btn btn-outline" id="profiles-back-btn">Back to Landing Page</button>
+      </div>
     </section>
 
-    <div class="separation"></div>
-    <section class="first third">
-        <div>
-            <span>Watch everywhere</span>
-            <span>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</span>
+    <!-- ==================================================================
+         VIEW 3: FULL STREAMING BROWSE APP
+         ================================================================== -->
+    <div id="browse-view" class="view browse-view" hidden>
+      <!-- Mobile/Tablet Browse Category Pills -->
+      <div class="mobile-browse-tabs" id="mobile-browse-tabs" aria-label="Browse categories">
+        <button type="button" class="browse-tab active" data-browse-tab="home">Home</button>
+        <button type="button" class="browse-tab" data-browse-tab="series">TV Shows</button>
+        <button type="button" class="browse-tab" data-browse-tab="movie">Movies</button>
+        <button type="button" class="browse-tab" data-browse-tab="new">New &amp; Popular</button>
+        <button type="button" class="browse-tab" data-browse-tab="mylist">My List</button>
+      </div>
+
+      <!-- Billboard Featured Hero -->
+      <section class="billboard" id="billboard" aria-label="Featured title">
+        <div class="billboard-bg">
+          <img id="billboard-img-blur" class="billboard-blur-bg" src="assets/images/posters/poster-01.jpg" alt="" aria-hidden="true" />
+          <div class="billboard-poster-frame">
+            <img id="billboard-img" src="assets/images/posters/poster-01.jpg" alt="" />
+          </div>
+        </div>
+        <div class="billboard-overlay"></div>
+        <div class="billboard-content">
+          <div class="billboard-meta-top">
+            <span class="n-badge">N</span>
+            <span id="billboard-type-label">SERIES</span>
+          </div>
+          <h1 id="billboard-title">Shadows of Mumbai</h1>
+          <p class="billboard-tagline" id="billboard-tagline">Every neon alley hides a witness.</p>
+          <p class="billboard-desc" id="billboard-desc"></p>
+          <div class="billboard-tags" id="billboard-tags"></div>
+          <div class="billboard-actions">
+            <button type="button" class="btn btn-white btn-lg" id="billboard-play-btn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <polygon points="5,3 19,12 5,21"></polygon>
+              </svg>
+              <span>Play</span>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" id="billboard-info-btn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>More Info</span>
+            </button>
+            <button type="button" class="btn btn-icon-round" id="billboard-list-btn" aria-label="Add to My List">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="billboard-maturity" id="billboard-maturity">TV-MA</div>
+      </section>
+
+      <!-- Filtered / Search Grid Results OR Curated Rows -->
+      <section class="browse-catalog" id="browse-catalog" aria-label="Catalog rows"></section>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       GLOBAL FOOTER
+       ==================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <p class="footer-questions">
+        <span data-i18n="footerQuestions">Questions? Call 000-800-919-1694</span>
+      </p>
+      <div class="footer-links-grid">
+        <a href="#faq" data-footer-modal="FAQ">FAQ</a>
+        <a href="#" data-footer-modal="Help Centre">Help Centre</a>
+        <a href="#" data-footer-action="signin">Account</a>
+        <a href="#" data-footer-modal="Media Centre">Media Centre</a>
+
+        <a href="#" data-footer-modal="Investor Relations">Investor Relations</a>
+        <a href="#" data-footer-modal="Jobs">Jobs</a>
+        <a href="#plans" data-footer-modal="Ways to Watch">Ways to Watch</a>
+        <a href="#" data-footer-modal="Terms of Use">Terms of Use</a>
+
+        <a href="#" data-footer-modal="Privacy">Privacy</a>
+        <a href="#" data-footer-modal="Cookie Preferences">Cookie Preferences</a>
+        <a href="#" data-footer-modal="Corporate Information">Corporate Information</a>
+        <a href="#" data-footer-modal="Contact Us">Contact Us</a>
+
+        <a href="#" data-footer-modal="Speed Test">Speed Test</a>
+        <a href="#" data-footer-modal="Legal Notices">Legal Notices</a>
+        <a href="#trending" data-footer-action="browse">Only on Netflix</a>
+        <a href="#" data-footer-modal="Accessibility">Accessibility</a>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="lang-picker">
+          <svg class="lang-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select class="lang-select" id="footer-lang-select" aria-label="Select footer language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+          <svg class="lang-caret" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M7 10l5 5 5-5z"></path>
+          </svg>
         </div>
 
-        <div class="secImg">
-            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="">
-            <video src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-devices-in.m4v"
-                autoplay loop muted></video>
+        <p class="footer-region" data-i18n="footerRegion">Netflix India</p>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footerDisclaimer">Portfolio demo built with HTML, CSS &amp; JavaScript. All titles, accounts, and playback are simulated locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL: TITLE DETAIL & PREVIEW
+       ==================================================================== -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-panel detail-panel">
+      <button type="button" class="modal-close" data-close-modal="detail-modal" aria-label="Close modal">&times;</button>
+      <div class="detail-hero">
+        <img id="detail-banner-blur" class="detail-blur-bg" src="" alt="" aria-hidden="true" />
+        <img id="detail-banner-img" class="detail-poster-art" src="" alt="" />
+        <div class="detail-hero-overlay"></div>
+        <div class="detail-hero-info">
+          <div class="billboard-meta-top">
+            <span class="n-badge">N</span>
+            <span id="detail-type-label">MOVIE</span>
+          </div>
+          <h2 id="detail-title">Title</h2>
+          <p class="detail-tagline" id="detail-tagline"></p>
+          <div class="detail-actions">
+            <button type="button" class="btn btn-white" id="detail-play-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <polygon points="5,3 19,12 5,21"></polygon>
+              </svg>
+              <span>Play Preview</span>
+            </button>
+            <button type="button" class="btn btn-icon-round" id="detail-list-btn" aria-label="Toggle My List"></button>
+            <button type="button" class="btn btn-icon-round" id="detail-like-btn" aria-label="Like this title">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+              </svg>
+            </button>
+          </div>
         </div>
-    </section>
-    <div class="separation"></div>
+      </div>
 
-
-    <section class="first second">
-
-        <div class="secImg">
-            <img src="https://occ-0-2849-3646.1.nflxso.net/dnm/api/v6/19OhWN2dO19C9txTON9tvTFtefw/AAAABVr8nYuAg0xDpXDv0VI9HUoH7r2aGp4TKRCsKNQrMwxzTtr-NlwOHeS8bCI2oeZddmu3nMYr3j9MjYhHyjBASb1FaOGYZNYvPBCL.png?r=54d"
-                alt="">
-
+      <div class="detail-body">
+        <div class="detail-meta-bar">
+          <span class="match-score" id="detail-match">98% Match</span>
+          <span id="detail-year">2026</span>
+          <span class="rating-box" id="detail-rating">TV-MA</span>
+          <span id="detail-duration">2 Seasons</span>
+          <span class="hd-badge">4K HDR</span>
         </div>
-        <div>
-            <span>Create profiles for kids</span>
-            <span>Send children on adventures with their favourite characters in a space made just for them—free with
-                your membership.</span>
+
+        <div class="detail-columns">
+          <p class="detail-synopsis" id="detail-synopsis"></p>
+          <div class="detail-facts">
+            <div><span class="fact-label">Cast:</span> <span id="detail-cast"></span></div>
+            <div><span class="fact-label">Genres:</span> <span id="detail-genres"></span></div>
+            <div><span class="fact-label">Director:</span> <span id="detail-director"></span></div>
+            <div><span class="fact-label">Audio:</span> <span id="detail-language"></span></div>
+          </div>
         </div>
-    </section>
 
-    <div class="separation"></div>
-
-    <section class="faq">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faqbox">
-            <span>What is NetFlix</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
+        <div class="detail-episodes" id="detail-episodes" hidden>
+          <h3>Episodes</h3>
+          <div id="episodes-list"></div>
         </div>
-        <div class="faqbox">
-            <span>How much does Netflix cost?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
 
+        <div class="detail-related">
+          <h3>More Like This</h3>
+          <div class="related-grid" id="related-grid"></div>
         </div>
-        <div class="faqbox">
-            <span>What can I watch on Netflix?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+      </div>
+    </div>
+  </div>
 
-        </div>
-        <div class="faqbox">
-            <span>Where can I watch?</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4V20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 12H20" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+  <!-- ====================================================================
+       MODAL: AUTH (SIGN IN / MULTI-STEP SIGN UP)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-panel auth-panel">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Close modal">&times;</button>
 
-        </div>
-    </section>
-    <div class="separation"></div>
+      <!-- SIGN IN TAB -->
+      <div id="auth-signin-pane">
+        <h2 id="auth-modal-title" data-i18n="signInTitle">Sign In</h2>
+        <p class="auth-sub" data-i18n="signInSub">Enter any email and password to explore the interactive demo app.</p>
 
-    <footer>
-        <div class="questions">
-            Questions? Call 000-800-919-1694
-        </div>
-        <div class="footer">
-            <div class="footer-item"> 
-                <a href="faq">Investor Relations</a>
-                <a href="faq">Jobs</a>
-                <a href="faq">Ways to Watch</a>
-                <a href="faq">Terms of Use</a>
+        <form id="signin-form" novalidate>
+          <div class="floating-field dark">
+            <input type="email" id="signin-email" placeholder=" " autocomplete="email" required />
+            <label for="signin-email" data-i18n="emailPlaceholder">Email address</label>
+          </div>
+          <div class="floating-field dark password-wrap">
+            <input type="password" id="signin-password" placeholder=" " autocomplete="current-password" required />
+            <label for="signin-password" data-i18n="signInPasswordPlaceholder">Password</label>
+            <button type="button" class="pw-toggle" id="signin-pw-toggle" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="signin-error" role="alert"></p>
+          <button type="submit" class="btn btn-red btn-block" data-i18n="navSignIn">Sign In</button>
+          <div class="auth-divider"><span>OR</span></div>
+          <button type="button" class="btn btn-glass btn-block" id="fill-demo-btn" data-i18n="signInFillDemo">Fill Demo Account</button>
+
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="signin-remember" checked />
+              <span data-i18n="signInRemember">Remember me</span>
+            </label>
+            <button type="button" class="link-btn" id="switch-to-signup-btn" data-i18n="signInUpNow">Sign up now.</button>
+          </div>
+          <p class="auth-demo-note" data-i18n="signInDemoNote">Quick access: sign in instantly with demo credentials — no backend required.</p>
+        </form>
+      </div>
+
+      <!-- MULTI-STEP SIGN UP FLOW -->
+      <div id="auth-signup-pane" hidden>
+        <div class="step-indicator" id="signup-step-label">STEP 1 OF 2</div>
+        <h2>Finish setting up your account</h2>
+        <p class="auth-sub">Select a password and plan to launch your personalized Netflix India demo.</p>
+
+        <form id="signup-form" novalidate>
+          <div id="signup-step-1">
+            <div class="floating-field dark">
+              <input type="text" id="signup-name" placeholder=" " required />
+              <label for="signup-name">Full Name</label>
             </div>
+            <div class="floating-field dark">
+              <input type="email" id="signup-email" placeholder=" " required />
+              <label for="signup-email">Email address</label>
+            </div>
+            <div class="floating-field dark">
+              <input type="password" id="signup-password" placeholder=" " minlength="6" required />
+              <label for="signup-password">Create a password (min 6 chars)</label>
+            </div>
+            <p class="field-error" id="signup-error" role="alert"></p>
+            <button type="button" class="btn btn-red btn-block" id="signup-next-btn">Next: Choose Plan</button>
+          </div>
 
-            <div class="footer-item"> 
-                <a href="faq">Help Centre</a>
-                <a href="faq">Account</a>
-                <a href="faq">Speed Test</a>
-                <a href="faq">Legal Notices</a>
+          <div id="signup-step-2" hidden>
+            <div class="signup-plan-list" id="signup-plan-list"></div>
+            <div class="signup-step-actions">
+              <button type="button" class="btn btn-glass" id="signup-back-btn">Back</button>
+              <button type="submit" class="btn btn-red">Start Demo Membership</button>
             </div>
-            <div class="footer-item">
-                <a href="faq">Media Centre</a>
-                <a href="faq">Privacy</a>
-                <a href="faq">Cookie Preferences</a> 
-                <a href="faq">Corporate</a>
-            </div>
+          </div>
 
-            <div class="footer-item">
-                <a href="faq">Contact Us</a>
-                <a href="faq">Speed Test</a> 
-                <a href="faq">Legal Notices</a> 
-                <a href="faq">Only on Netflix</a>
-            </div>
+          <div class="auth-options">
+            <span>Already have an account?</span>
+            <button type="button" class="link-btn" id="switch-to-signin-btn">Sign in.</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: ADD PROFILE
+       ==================================================================== -->
+  <div class="modal-backdrop" id="add-profile-modal" role="dialog" aria-modal="true" aria-labelledby="add-profile-title" hidden>
+    <div class="modal-panel auth-panel">
+      <button type="button" class="modal-close" data-close-modal="add-profile-modal" aria-label="Close modal">&times;</button>
+      <h2 id="add-profile-title">Add Profile</h2>
+      <p class="auth-sub">Create a personalized profile saved in your browser.</p>
+      <form id="add-profile-form">
+        <div class="floating-field dark">
+          <input type="text" id="new-profile-name" maxlength="16" placeholder=" " required />
+          <label for="new-profile-name">Profile Name</label>
         </div>
-    </footer>
+        <label class="checkbox-label kids-check">
+          <input type="checkbox" id="new-profile-kids" />
+          <span>Kid-safe profile (U &amp; UA 13+ only)</span>
+        </label>
+        <button type="submit" class="btn btn-red btn-block">Create Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: INFO (Footer Links)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-panel info-panel">
+      <button type="button" class="modal-close" data-close-modal="info-modal" aria-label="Close modal">&times;</button>
+      <h2 id="info-modal-title">Info</h2>
+      <p id="info-modal-body"></p>
+      <button type="button" class="btn btn-red" data-close-modal="info-modal">Got it</button>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       FULLSCREEN INTERACTIVE VIDEO PLAYER OVERLAY
+       ==================================================================== -->
+  <div class="player-overlay" id="player-overlay" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <video id="player-video" src="assets/video/Video.m4v" playsinline loop></video>
+    <div class="player-poster-backdrop" id="player-poster-backdrop"></div>
+    <div class="player-ui" id="player-ui">
+      <div class="player-top-bar">
+        <button type="button" class="player-back-btn" id="player-close-btn" aria-label="Exit player">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Browse</span>
+        </button>
+        <div class="player-title-info">
+          <strong id="player-title">Shadows of Mumbai</strong>
+          <span id="player-subtitle">Preview • 4K HDR</span>
+        </div>
+        <div class="player-badges">
+          <span class="rating-box" id="player-rating">TV-MA</span>
+        </div>
+      </div>
+
+      <button type="button" class="player-center-play" id="player-center-play" aria-label="Play or pause" hidden>
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+          <polygon points="5,3 19,12 5,21"></polygon>
+        </svg>
+      </button>
+
+      <div class="player-controls">
+        <div class="player-scrub-row">
+          <input type="range" id="player-seek" min="0" max="100" step="0.5" value="0" aria-label="Seek video progress" />
+          <span class="player-time" id="player-time">0:00 / 0:00</span>
+        </div>
+        <div class="player-btn-row">
+          <div class="player-btn-group">
+            <button type="button" class="p-btn" id="player-play-btn" aria-label="Play or pause">
+              <svg id="player-play-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"></svg>
+            </button>
+            <button type="button" class="p-btn" id="player-rewind-btn" aria-label="Rewind 10 seconds">-10s</button>
+            <button type="button" class="p-btn" id="player-forward-btn" aria-label="Forward 10 seconds">+10s</button>
+            <button type="button" class="p-btn" id="player-mute-btn" aria-label="Mute or unmute">
+              <svg id="player-vol-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"></svg>
+            </button>
+            <input type="range" id="player-volume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" class="volume-slider" />
+          </div>
+          <div class="player-btn-group">
+            <select id="player-speed" class="speed-select" aria-label="Playback speed">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+            <button type="button" class="p-btn" id="player-fullscreen-btn" aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

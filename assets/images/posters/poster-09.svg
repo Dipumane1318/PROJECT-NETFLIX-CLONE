@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Zero Protocol artwork">
+  <defs>
+    <linearGradient id="corridor" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="redBeam" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#991b1b" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#corridor)"/>
+  <!-- Architectural corridor perspective -->
+  <polygon points="0,0 190,235 190,600 0,900" fill="#0b1120"/>
+  <polygon points="600,0 410,235 410,600 600,900" fill="#0b1120"/>
+  <polygon points="0,0 600,0 410,235 190,235" fill="#0f172a"/>
+  <polygon points="190,600 410,600 600,900 0,900" fill="#020617"/>
+  <!-- Red portal light -->
+  <rect x="190" y="235" width="220" height="365" fill="#1e070b"/>
+  <circle cx="300" cy="400" r="240" fill="url(#redBeam)"/>
+  <line x1="0" y1="160" x2="190" y2="295" stroke="#ef4444" stroke-width="2" opacity="0.65"/>
+  <line x1="600" y1="160" x2="410" y2="295" stroke="#ef4444" stroke-width="2" opacity="0.65"/>
+  <line x1="0" y1="540" x2="190" y2="500" stroke="#38bdf8" stroke-width="1.5" opacity="0.45"/>
+  <line x1="600" y1="540" x2="410" y2="500" stroke="#38bdf8" stroke-width="1.5" opacity="0.45"/>
+  <!-- Glass vertical mullions -->
+  <g stroke="#334155" stroke-width="2" opacity="0.55">
+    <line x1="80" y1="0" x2="80" y2="900"/><line x1="520" y1="0" x2="520" y2="900"/>
+    <line x1="140" y1="0" x2="140" y2="900"/><line x1="460" y1="0" x2="460" y2="900"/>
+  </g>
+  <!-- Overhead cool strip lights -->
+  <rect x="240" y="64" width="120" height="7" rx="3" fill="#e2e8f0" opacity="0.8"/>
+  <rect x="258" y="138" width="84" height="5" rx="2" fill="#f87171" opacity="0.9"/>
+  <rect x="272" y="198" width="56" height="4" rx="2" fill="#fca5a5" opacity="0.9"/>
+  <!-- Agent silhouette -->
+  <g transform="translate(300,455)" fill="#020617">
+    <circle cx="0" cy="-22" r="22"/>
+    <path d="M-38,20 Q0,-4 38,20 L52,190 L22,190 L16,280 L-4,280 L-8,195 L-14,280 L-34,280 L-38,190 L-52,190 Z"/>
+  </g>
+  <!-- Reflective floor shadow -->
+  <ellipse cx="300" cy="742" rx="90" ry="18" fill="#ef4444" opacity="0.18"/>
+</svg>
